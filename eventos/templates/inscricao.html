@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %} Workshop | Cadastro {% endblock %}
+
+{% block main %}
+    <div class="container">
+        <div class="row justify-content-center align-items-center py-5 min-vh-75">
+            <div class="col-12 col-md-8 col-lg-6">
+                
+                <div class="text-center mb-5">
+                    <h1 class="display-4 fw-bold text-white mb-3">
+                        Workshop Week 
+                        <span class="text-primary">
+                            1.0
+                        </span>
+                    </h1>
+                    <p class="lead text-secondary">
+                        Domine o ecossistema 
+                        <span class="text-warning fw-semibold">
+                            Python
+                        </span> 
+                        em um evento 
+                        <span class="badge bg-danger text-uppercase p-2">
+                            100% Online e Gratuito
+                        </span>
+                    </p>
+                </div>
+
+                
+                {% if messages %}
+                    
+                    {% for message in messages %}
+                        <div class="alert {{message.tags}}" role="alert">
+                            {{message}}
+                        </div>
+                    {% endfor %}   
+                {% endif %}
+                    
+
+                <div class="card border-0 shadow-lg bg-dark p-4 p-md-5 rounded-4 border-top border-primary border-4">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <h2 class="h3 fw-bold mb-2">
+                                Inscreva-se
+                            </h2>
+                            <p class="text-secondary small">
+                                Garanta sua vaga preenchendo os dados abaixo
+                            </p>
+                        </div>
+
+                        <form method="POST" action="{% url 'valida_inscricao' %}"> {% csrf_token %}
+                            
+                            <div class="mb-4 text-start">
+                                <label for="nome" class="form-label text-secondary small px-1">Nome:</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control form-control-lg bg-dark-subtle border-secondary py-3"
+                                    name="nome" 
+                                    placeholder="Seu nome" 
+                                    required
+                                />
+                            </div>
+
+                            <div class="mb-4 text-start">
+                                <label for="email" class="form-label text-secondary small px-1">E-mail</label>
+                                <input 
+                                    type="email" 
+                                    class="form-control form-control-lg bg-dark-subtle border-secondary py-3" 
+                                    name="email" 
+                                    placeholder="exemplo@mail.com" 
+                                    required
+                                />
+                            </div>
+
+                            <input
+                                type="submit"
+                                class="btn btn-primary btn-lg w-100 py-3 fw-bold shadow-sm mt-2 transition-all"
+                                value="Cadastrar-se"
+                            />
+                        </form>
+                        
+                        <p class="text-center text-secondary mt-4 mb-0 small">
+                            Prometemos não enviar spam.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

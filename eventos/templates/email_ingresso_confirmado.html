@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ingresso</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                background-color: #0d0d0d;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                color: #ffffff;
+            }
+            .fundo-externo {
+                width: 100%;
+                table-layout: fixed;
+                background-color: #0d0d0d;
+                padding-bottom: 40px;
+            }
+            .cartao-principal {
+                width: 100%;
+                max-width: 600px;
+                background-color: #1a1a1a;
+                margin: 0 auto;
+                border-top: 4px solid #198754;
+                border-radius: 8px;
+                overflow: hidden;
+            }
+            .cabecalho {
+                padding: 30px;
+                text-align: center;
+            }
+            .titulo-confirmacao {
+                color: #198754;
+                font-size: 24px;
+                font-weight: bold;
+                margin: 0;
+                text-transform: uppercase;
+            }
+            .corpo-email {
+                padding: 0 30px 30px 30px;
+                line-height: 1.6;
+                color: #cccccc;
+            }
+            .saudacao-usuario {
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: 600;
+            }
+            .bloco-destaque {
+                background-color: #252525;
+                padding: 15px;
+                border-radius: 6px;
+                margin: 20px 0;
+                border-left: 4px solid #0d6efd;
+            }
+            .tabela-cronograma {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+            .tabela-cronograma td {
+                padding: 10px;
+                border-bottom: 1px solid #333;
+            }
+            .coluna-horario {
+                color: #0d6efd;
+                font-weight: bold;
+                width: 100px;
+            }
+            
+            .lista-atividades {
+                padding-left: 0;
+                list-style: none;
+            }
+            .lista-atividades li {
+                margin-bottom: 10px;
+                display: flex;
+                align-items: flex-start;
+            }
+
+            .area-do-ingresso {
+                background-color: #111;
+                border: 2px dashed #444;
+                padding: 40px;
+                text-align: center;
+                margin: 20px 0;
+                border-radius: 8px;
+            }
+            .secao-presente {
+                background-color: #0d6efd20;
+                border: 1px solid #0d6efd;
+                padding: 20px;
+                border-radius: 8px;
+                margin-top: 30px;
+            }
+            .botao-acao {
+                display: inline-block;
+                padding: 10px 20px;
+                background-color: #0d6efd;
+                color: #ffffff !important;
+                text-decoration: none;
+                border-radius: 5px;
+                font-weight: bold;
+                margin: 10px 0;
+            }
+            .rodape-informacoes {
+                text-align: center;
+                padding: 20px;
+                font-size: 12px;
+                color: #666;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="fundo-externo">
+            <center>
+                <table class="cartao-principal" role="presentation" cellspacing="0" cellpadding="0" border="0">
+                    <tr>
+                        <td class="cabecalho">
+                            <h1 class="titulo-confirmacao">
+                                PRESENÇA CONFIRMADA!
+                            </h1>
+                        </td>
+                    </tr>
+  
+                    <tr>
+                        <td class="corpo-email">
+                            <p class="saudacao-usuario">Fala {{primeiro_nome}}</p>
+                            <p>
+                                Seu ingresso acabou de chegar e agora vamos às principais informações que você precisa saber antes do evento começar:
+                            </p>
+
+                            <div class="bloco-destaque">
+                                <strong>📅 Data:</strong> 
+                                {{data_evento.dia}} de {{data_evento.mes}} de {{data_evento.ano}}
+                            </div>
+
+                            <h3 style="color: #ffffff; margin-top: 30px;">Cronograma:</h3>
+                            <table class="tabela-cronograma">
+                                <tr>
+                                    <td class="coluna-horario">09:30</td>
+                                    <td>Início do Evento</td>
+                                </tr>
+                                <tr>
+                                    <td class="coluna-horario">12:00</td>
+                                    <td>Pausa para Almoço</td>
+                                </tr>
+                                <tr>
+                                    <td class="coluna-horario">14:00</td>
+                                    <td>Retorno às Atividades</td>
+                                </tr>
+                                <tr>
+                                    <td class="coluna-horario">17:30</td>
+                                    <td>Encerramento</td>
+                                </tr>
+                            </table>
+
+                            <h3 style="color: #ffffff; margin-top: 30px;">Conteúdo Programático:</h3>
+                            <ul class="lista-atividades">
+                                <li>* Aprofundando conceitos do Python;</li>
+                                <li>* Criando um projeto Django do zero;</li>
+                                <li>* Implementando Redis e Celery ao projeto;</li>
+                            </ul>
+
+                            <h3 style="color: #ffffff; margin-top: 40px; text-align: center;">SEU INGRESSO:</h3>
+                            <div class="area-do-ingresso">
+                                <p style="color: #666; margin-bottom: 0;">
+                                    Disponibilizamos o seu ingresso no arquivo em anexo.
+                                </p>
+                            </div>
+
+                            <div class="secao-presente">
+                                <h3 style="color: #ffffff; margin-top: 0;">
+                                    🎁 BÔNUS:
+                                </h3>
+                                <p>
+                                    Para você que garantiu seu ingresso, preparei duas aulas introdutórias sobre os assuntos que veremos em nosso evento. Segue o link das aulas:
+                                </p>
+                                
+                                <div style="margin-top: 15px;">
+                                    <p style="margin-bottom: 5px;">
+                                        📘 <strong>Aula 1 – Introdução ao Python</strong>
+                                    </p>
+                                    <a href="https://youtu.be/Yd1NgKN68kc" class="botao-acao">
+                                        Assistir Aula 1
+                                    </a>
+                                </div>
+
+                                <div style="margin-top: 15px;">
+                                    <p style="margin-bottom: 5px;">
+                                        📗 <strong>Aula 2 – Introdução ao Django</strong>
+                                    </p>
+                                    <a href="https://youtu.be/Hy3oLjVB-nc" class="botao-acao">
+                                        Assistir Aula 2
+                                    </a>
+                                </div>
+                            </div>
+
+                            <p style="margin-top: 40px; font-size: 18px;">
+                                Sendo assim, me despeço por aqui. Nos vemos em breve... 🤝
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+                <table class="rodape-informacoes" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                        <td>
+                            <p>
+                                Workshop Week 1.0 - Todos os direitos reservados.
+                            </p>
+                            <p>
+                                Você recebeu este e-mail porque se inscreveu em nosso evento.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </center>
+        </div>
+    </body>
+</html>
